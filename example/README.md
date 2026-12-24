@@ -1,16 +1,27 @@
 # jm_dict_example
 
-A new Flutter project.
+A small Japanese dictionary app that shows how to use the
+[jm_dict](https://pub.dev/packages/jm_dict) package.
 
-## Getting Started
+```bash
+flutter run
+```
 
-This project is a starting point for a Flutter application.
+On the first run the app asks which glossary languages to keep and imports the
+bundled `assets/raw/JMdict.gz`, or downloads the current file. Afterwards it
+opens straight into the search.
 
-A few resources to get you started if this is your first Flutter project:
+| File | Shows |
+|---|---|
+| `lib/main.dart` | Opening the database with `JMDict().open()` and deciding between setup and search |
+| `lib/src/import_panel.dart` | `initFromAsset`, `initFromNetwork`, `update`, `JMDictImportOptions`, progress reporting |
+| `lib/src/search_model.dart` | `search` with `limit`/`offset` paging, `count` |
+| `lib/src/search_page.dart` | Search-as-you-type, match modes, sort orders |
+| `lib/src/filter_page.dart` | Building a `JMDictFilter`; one picker for every tag enum through `JMDictTag` |
+| `lib/src/entry_tile.dart`, `lib/src/entry_page.dart` | Reading a `JMDictEntry`: written forms, readings, senses, cross-references |
+| `lib/src/dictionary_page.dart` | `info`, replacing the dictionary, `clear` |
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
-
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The bundled dictionary file is the property of the
+[Electronic Dictionary Research and Development Group](https://www.edrdg.org/),
+and is used in conformance with the Group's
+[licence](https://www.edrdg.org/edrdg/licence.html).
