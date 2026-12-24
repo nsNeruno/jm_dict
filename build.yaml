@@ -1,0 +1,11 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        generate_for:
+          - lib/src/database/*.dart
+        options:
+          # The package builds its queries by hand, so the manager API and the
+          # runtime validation of inserted rows would only add generated code.
+          generate_manager: false
+          skip_verification_code: true

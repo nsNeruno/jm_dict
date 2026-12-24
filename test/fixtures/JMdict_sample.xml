@@ -1,0 +1,1089 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A sample of the JMdict file created on 2021-09-17, for the tests of the jm_dict package.
+     The entries are unmodified. JMdict is the property of the Electronic Dictionary Research and
+     Development Group and is used in conformance with the Group's licence:
+     https://www.edrdg.org/edrdg/licence.html -->
+<!DOCTYPE JMdict [
+<!ELEMENT JMdict (entry*)>
+<!ELEMENT entry (ent_seq, k_ele*, r_ele+, sense+)>
+<!-- <dial> (dialect) entities -->
+<!ENTITY bra "Brazilian">
+<!ENTITY hob "Hokkaido-ben">
+<!ENTITY ksb "Kansai-ben">
+<!ENTITY ktb "Kantou-ben">
+<!ENTITY kyb "Kyoto-ben">
+<!ENTITY kyu "Kyuushuu-ben">
+<!ENTITY nab "Nagano-ben">
+<!ENTITY osb "Osaka-ben">
+<!ENTITY rkb "Ryuukyuu-ben">
+<!ENTITY thb "Touhoku-ben">
+<!ENTITY tsb "Tosa-ben">
+<!ENTITY tsug "Tsugaru-ben">
+<!-- <field> entities -->
+<!ENTITY agric "agriculture">
+<!ENTITY anat "anatomy">
+<!ENTITY archeol "archeology">
+<!ENTITY archit "architecture">
+<!ENTITY art "art, aesthetics">
+<!ENTITY astron "astronomy">
+<!ENTITY audvid "audiovisual">
+<!ENTITY aviat "aviation">
+<!ENTITY baseb "baseball">
+<!ENTITY biochem "biochemistry">
+<!ENTITY biol "biology">
+<!ENTITY bot "botany">
+<!ENTITY Buddh "Buddhism">
+<!ENTITY bus "business">
+<!ENTITY chem "chemistry">
+<!ENTITY Christn "Christianity">
+<!ENTITY cloth "clothing">
+<!ENTITY comp "computing">
+<!ENTITY cryst "crystallography">
+<!ENTITY ecol "ecology">
+<!ENTITY econ "economics">
+<!ENTITY elec "electricity, elec. eng.">
+<!ENTITY electr "electronics">
+<!ENTITY embryo "embryology">
+<!ENTITY engr "engineering">
+<!ENTITY ent "entomology">
+<!ENTITY finc "finance">
+<!ENTITY fish "fishing">
+<!ENTITY food "food, cooking">
+<!ENTITY gardn "gardening, horticulture">
+<!ENTITY genet "genetics">
+<!ENTITY geogr "geography">
+<!ENTITY geol "geology">
+<!ENTITY geom "geometry">
+<!ENTITY go "go (game)">
+<!ENTITY golf "golf">
+<!ENTITY gramm "grammar">
+<!ENTITY grmyth "Greek mythology">
+<!ENTITY hanaf "hanafuda">
+<!ENTITY horse "horse racing">
+<!ENTITY law "law">
+<!ENTITY ling "linguistics">
+<!ENTITY logic "logic">
+<!ENTITY MA "martial arts">
+<!ENTITY mahj "mahjong">
+<!ENTITY math "mathematics">
+<!ENTITY mech "mechanical engineering">
+<!ENTITY med "medicine">
+<!ENTITY met "meteorology">
+<!ENTITY mil "military">
+<!ENTITY music "music">
+<!ENTITY ornith "ornithology">
+<!ENTITY paleo "paleontology">
+<!ENTITY pathol "pathology">
+<!ENTITY pharm "pharmacy">
+<!ENTITY phil "philosophy">
+<!ENTITY photo "photography">
+<!ENTITY physics "physics">
+<!ENTITY physiol "physiology">
+<!ENTITY print "printing">
+<!ENTITY psy "psychiatry">
+<!ENTITY psych "psychology">
+<!ENTITY rail "railway">
+<!ENTITY Shinto "Shinto">
+<!ENTITY shogi "shogi">
+<!ENTITY sports "sports">
+<!ENTITY stat "statistics">
+<!ENTITY sumo "sumo">
+<!ENTITY telec "telecommunications">
+<!ENTITY tradem "trademark">
+<!ENTITY vidg "video games">
+<!ENTITY zool "zoology">
+<!-- <ke_inf> (kanji info) entities -->
+<!ENTITY ateji "ateji (phonetic) reading">
+<!ENTITY ik "word containing irregular kana usage">
+<!ENTITY iK "word containing irregular kanji usage">
+<!ENTITY io "irregular okurigana usage">
+<!ENTITY oK "word containing out-dated kanji or kanji usage">
+<!ENTITY rK "rarely-used kanji form">
+<!-- <misc> (miscellaneous) entities -->
+<!ENTITY abbr "abbreviation">
+<!ENTITY arch "archaism">
+<!ENTITY char "character">
+<!ENTITY chn "children's language">
+<!ENTITY col "colloquialism">
+<!ENTITY company "company name">
+<!ENTITY creat "creature">
+<!ENTITY dated "dated term">
+<!ENTITY dei "deity">
+<!ENTITY derog "derogatory">
+<!ENTITY doc "document">
+<!ENTITY ev "event">
+<!ENTITY fam "familiar language">
+<!ENTITY fem "female term or language">
+<!ENTITY fict "fiction">
+<!ENTITY form "formal or literary term">
+<!ENTITY given "given name or forename, gender not specified">
+<!ENTITY group "group">
+<!ENTITY hist "historical term">
+<!ENTITY hon "honorific or respectful (sonkeigo) language">
+<!ENTITY hum "humble (kenjougo) language">
+<!ENTITY id "idiomatic expression">
+<!ENTITY joc "jocular, humorous term">
+<!ENTITY leg "legend">
+<!ENTITY m-sl "manga slang">
+<!ENTITY male "male term or language">
+<!ENTITY myth "mythology">
+<!ENTITY net-sl "Internet slang">
+<!ENTITY obj "object">
+<!ENTITY obs "obsolete term">
+<!ENTITY obsc "obscure term">
+<!ENTITY on-mim "onomatopoeic or mimetic word">
+<!ENTITY organization "organization name">
+<!ENTITY oth "other">
+<!ENTITY person "full name of a particular person">
+<!ENTITY place "place name">
+<!ENTITY poet "poetical term">
+<!ENTITY pol "polite (teineigo) language">
+<!ENTITY product "product name">
+<!ENTITY proverb "proverb">
+<!ENTITY quote "quotation">
+<!ENTITY rare "rare">
+<!ENTITY relig "religion">
+<!ENTITY sens "sensitive">
+<!ENTITY serv "service">
+<!ENTITY sl "slang">
+<!ENTITY station "railway station">
+<!ENTITY surname "family or surname">
+<!ENTITY uk "word usually written using kana alone">
+<!ENTITY unclass "unclassified name">
+<!ENTITY vulg "vulgar expression or word">
+<!ENTITY work "work of art, literature, music, etc. name">
+<!ENTITY X "rude or X-rated term (not displayed in educational software)">
+<!ENTITY yoji "yojijukugo">
+<!-- <pos> (part-of-speech) entities -->
+<!ENTITY adj-f "noun or verb acting prenominally">
+<!ENTITY adj-i "adjective (keiyoushi)">
+<!ENTITY adj-ix "adjective (keiyoushi) - yoi/ii class">
+<!ENTITY adj-kari "'kari' adjective (archaic)">
+<!ENTITY adj-ku "'ku' adjective (archaic)">
+<!ENTITY adj-na "adjectival nouns or quasi-adjectives (keiyodoshi)">
+<!ENTITY adj-nari "archaic/formal form of na-adjective">
+<!ENTITY adj-no "nouns which may take the genitive case particle 'no'">
+<!ENTITY adj-pn "pre-noun adjectival (rentaishi)">
+<!ENTITY adj-shiku "'shiku' adjective (archaic)">
+<!ENTITY adj-t "'taru' adjective">
+<!ENTITY adv "adverb (fukushi)">
+<!ENTITY adv-to "adverb taking the 'to' particle">
+<!ENTITY aux "auxiliary">
+<!ENTITY aux-adj "auxiliary adjective">
+<!ENTITY aux-v "auxiliary verb">
+<!ENTITY conj "conjunction">
+<!ENTITY cop "copula">
+<!ENTITY ctr "counter">
+<!ENTITY exp "expressions (phrases, clauses, etc.)">
+<!ENTITY int "interjection (kandoushi)">
+<!ENTITY n "noun (common) (futsuumeishi)">
+<!ENTITY n-adv "adverbial noun (fukushitekimeishi)">
+<!ENTITY n-pr "proper noun">
+<!ENTITY n-pref "noun, used as a prefix">
+<!ENTITY n-suf "noun, used as a suffix">
+<!ENTITY n-t "noun (temporal) (jisoumeishi)">
+<!ENTITY num "numeric">
+<!ENTITY pn "pronoun">
+<!ENTITY pref "prefix">
+<!ENTITY prt "particle">
+<!ENTITY suf "suffix">
+<!ENTITY unc "unclassified">
+<!ENTITY v-unspec "verb unspecified">
+<!ENTITY v1 "Ichidan verb">
+<!ENTITY v1-s "Ichidan verb - kureru special class">
+<!ENTITY v2a-s "Nidan verb with 'u' ending (archaic)">
+<!ENTITY v2b-k "Nidan verb (upper class) with 'bu' ending (archaic)">
+<!ENTITY v2b-s "Nidan verb (lower class) with 'bu' ending (archaic)">
+<!ENTITY v2d-k "Nidan verb (upper class) with 'dzu' ending (archaic)">
+<!ENTITY v2d-s "Nidan verb (lower class) with 'dzu' ending (archaic)">
+<!ENTITY v2g-k "Nidan verb (upper class) with 'gu' ending (archaic)">
+<!ENTITY v2g-s "Nidan verb (lower class) with 'gu' ending (archaic)">
+<!ENTITY v2h-k "Nidan verb (upper class) with 'hu/fu' ending (archaic)">
+<!ENTITY v2h-s "Nidan verb (lower class) with 'hu/fu' ending (archaic)">
+<!ENTITY v2k-k "Nidan verb (upper class) with 'ku' ending (archaic)">
+<!ENTITY v2k-s "Nidan verb (lower class) with 'ku' ending (archaic)">
+<!ENTITY v2m-k "Nidan verb (upper class) with 'mu' ending (archaic)">
+<!ENTITY v2m-s "Nidan verb (lower class) with 'mu' ending (archaic)">
+<!ENTITY v2n-s "Nidan verb (lower class) with 'nu' ending (archaic)">
+<!ENTITY v2r-k "Nidan verb (upper class) with 'ru' ending (archaic)">
+<!ENTITY v2r-s "Nidan verb (lower class) with 'ru' ending (archaic)">
+<!ENTITY v2s-s "Nidan verb (lower class) with 'su' ending (archaic)">
+<!ENTITY v2t-k "Nidan verb (upper class) with 'tsu' ending (archaic)">
+<!ENTITY v2t-s "Nidan verb (lower class) with 'tsu' ending (archaic)">
+<!ENTITY v2w-s "Nidan verb (lower class) with 'u' ending and 'we' conjugation (archaic)">
+<!ENTITY v2y-k "Nidan verb (upper class) with 'yu' ending (archaic)">
+<!ENTITY v2y-s "Nidan verb (lower class) with 'yu' ending (archaic)">
+<!ENTITY v2z-s "Nidan verb (lower class) with 'zu' ending (archaic)">
+<!ENTITY v4b "Yodan verb with 'bu' ending (archaic)">
+<!ENTITY v4g "Yodan verb with 'gu' ending (archaic)">
+<!ENTITY v4h "Yodan verb with 'hu/fu' ending (archaic)">
+<!ENTITY v4k "Yodan verb with 'ku' ending (archaic)">
+<!ENTITY v4m "Yodan verb with 'mu' ending (archaic)">
+<!ENTITY v4n "Yodan verb with 'nu' ending (archaic)">
+<!ENTITY v4r "Yodan verb with 'ru' ending (archaic)">
+<!ENTITY v4s "Yodan verb with 'su' ending (archaic)">
+<!ENTITY v4t "Yodan verb with 'tsu' ending (archaic)">
+<!ENTITY v5aru "Godan verb - -aru special class">
+<!ENTITY v5b "Godan verb with 'bu' ending">
+<!ENTITY v5g "Godan verb with 'gu' ending">
+<!ENTITY v5k "Godan verb with 'ku' ending">
+<!ENTITY v5k-s "Godan verb - Iku/Yuku special class">
+<!ENTITY v5m "Godan verb with 'mu' ending">
+<!ENTITY v5n "Godan verb with 'nu' ending">
+<!ENTITY v5r "Godan verb with 'ru' ending">
+<!ENTITY v5r-i "Godan verb with 'ru' ending (irregular verb)">
+<!ENTITY v5s "Godan verb with 'su' ending">
+<!ENTITY v5t "Godan verb with 'tsu' ending">
+<!ENTITY v5u "Godan verb with 'u' ending">
+<!ENTITY v5u-s "Godan verb with 'u' ending (special class)">
+<!ENTITY v5uru "Godan verb - Uru old class verb (old form of Eru)">
+<!ENTITY vi "intransitive verb">
+<!ENTITY vk "Kuru verb - special class">
+<!ENTITY vn "irregular nu verb">
+<!ENTITY vr "irregular ru verb, plain form ends with -ri">
+<!ENTITY vs "noun or participle which takes the aux. verb suru">
+<!ENTITY vs-c "su verb - precursor to the modern suru">
+<!ENTITY vs-i "suru verb - included">
+<!ENTITY vs-s "suru verb - special class">
+<!ENTITY vt "transitive verb">
+<!ENTITY vz "Ichidan verb - zuru verb (alternative form of -jiru verbs)">
+<!-- <re_inf> (reading info) entities -->
+<!ENTITY gikun "gikun (meaning as reading) or jukujikun (special kanji reading)">
+<!ENTITY ik "word containing irregular kana usage">
+<!ENTITY ok "out-dated or obsolete kana usage">
+<!ENTITY uK "word usually written using kanji alone">
+]>
+<!-- JMdict created: 2021-09-17 -->
+<JMdict>
+<entry>
+<ent_seq>1000160</ent_seq>
+<k_ele>
+<keb>Ｔシャツ</keb>
+<ke_pri>spec1</ke_pri>
+</k_ele>
+<r_ele>
+<reb>ティーシャツ</reb>
+<re_pri>spec1</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>T-shirt</gloss>
+<gloss>tee shirt</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">T-shirt</gloss>
+<gloss xml:lang="dut">T-truitje</gloss>
+</sense>
+<sense>
+<gloss xml:lang="fre">T-shirt</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">T-Shirt</gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">camiseta</gloss>
+<gloss xml:lang="spa">(T-shirt)</gloss>
+</sense>
+<sense>
+<gloss xml:lang="swe">T-tröja</gloss>
+<gloss xml:lang="swe">T-shirt</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1002430</ent_seq>
+<k_ele>
+<keb>お茶</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf06</ke_pri>
+</k_ele>
+<k_ele>
+<keb>御茶</keb>
+</k_ele>
+<r_ele>
+<reb>おちゃ</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf06</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<xref>茶・1</xref>
+<misc>&pol;</misc>
+<gloss>tea (usu. green)</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<gloss>tea break (at work)</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<xref>茶の湯</xref>
+<gloss>tea ceremony</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">thee</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">groene thee</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">theeceremonie</gloss>
+</sense>
+<sense>
+<gloss xml:lang="fre">thé (en général vert)</gloss>
+</sense>
+<sense>
+<gloss xml:lang="fre">pause thé (au travail)</gloss>
+</sense>
+<sense>
+<gloss xml:lang="fre">cérémonie du thé</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Tee</gloss>
+<gloss xml:lang="ger">grüner Tee</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Teezeremonie</gloss>
+<gloss xml:lang="ger">Teekult</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Teepflanze</gloss>
+<gloss xml:lang="ger">Teestrauch</gloss>
+</sense>
+<sense>
+<gloss xml:lang="hun">tea</gloss>
+</sense>
+<sense>
+<gloss xml:lang="rus">(разг.) чай</gloss>
+<gloss xml:lang="rus">(ср.) おちゃのこ</gloss>
+</sense>
+<sense>
+<gloss xml:lang="slv">zeleni čaj</gloss>
+<gloss xml:lang="slv">čaj</gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">té (verde)</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1013230</ent_seq>
+<r_ele>
+<reb>よろよろ</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<r_ele>
+<reb>ヨロヨロ</reb>
+</r_ele>
+<sense>
+<pos>&adv;</pos>
+<pos>&adv-to;</pos>
+<pos>&vs;</pos>
+<misc>&on-mim;</misc>
+<gloss>tottering</gloss>
+<gloss>staggering</gloss>
+<gloss>faltering</gloss>
+<gloss>reeling</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">wankelend</gloss>
+<gloss xml:lang="dut">waggelend</gloss>
+<gloss xml:lang="dut">onvast</gloss>
+<gloss xml:lang="dut">onzeker</gloss>
+<gloss xml:lang="dut">heen en weer zwenkend</gloss>
+<gloss xml:lang="dut">zwaaiend</gloss>
+<gloss xml:lang="dut">{酔っぱらいは} strompelend</gloss>
+<gloss xml:lang="dut">zwierend</gloss>
+<gloss xml:lang="dut">zeilend</gloss>
+</sense>
+<sense>
+<gloss xml:lang="fre">chancelant</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">schwankend</gloss>
+<gloss xml:lang="ger">torkelnd</gloss>
+<gloss xml:lang="ger">schwanken</gloss>
+<gloss xml:lang="ger">torkeln</gloss>
+<gloss xml:lang="ger">ausrutschen</gloss>
+<gloss xml:lang="ger">schwankend</gloss>
+<gloss xml:lang="ger">torkelnd</gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">tambaleandose</gloss>
+<gloss xml:lang="spa">balanceandose</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1021980</ent_seq>
+<r_ele>
+<reb>イラン</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<s_inf>also written as 伊蘭</s_inf>
+<gloss>Iran</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1053260</ent_seq>
+<r_ele>
+<reb>コンビナートキャンペーン</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<lsource xml:lang="rus" ls_type="part">kombinat</lsource>
+<lsource xml:lang="eng" ls_type="part">campaign</lsource>
+<gloss>industrial campaign</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">industrieübergreifende Werbekampagne</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1257410</ent_seq>
+<k_ele>
+<keb>建策</keb>
+</k_ele>
+<r_ele>
+<reb>けんさく</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&vs;</pos>
+<gloss>making a plan</gloss>
+<gloss>recommendation</gloss>
+<gloss>suggestion</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Aufstellen eines Plans</gloss>
+<gloss xml:lang="ger">Planen</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Vorschlag</gloss>
+<gloss xml:lang="ger">Rat</gloss>
+<gloss xml:lang="ger">Anregung</gloss>
+<gloss xml:lang="ger">Antrag</gloss>
+</sense>
+<sense>
+<gloss xml:lang="hun">javaslat</gloss>
+</sense>
+<sense>
+<gloss xml:lang="rus">совет, рекомендация</gloss>
+<gloss xml:lang="rus">{～する} советовать, рекомендовать (какие-л. действия)</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1257900</ent_seq>
+<k_ele>
+<keb>検索</keb>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf15</ke_pri>
+</k_ele>
+<r_ele>
+<reb>けんさく</reb>
+<re_pri>news1</re_pri>
+<re_pri>nf15</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&vs;</pos>
+<gloss>looking up (e.g. a word in a dictionary)</gloss>
+<gloss>retrieval (e.g. data)</gloss>
+<gloss>searching for</gloss>
+<gloss>referring to</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">opzoeking</gloss>
+<gloss xml:lang="dut">zoekbewerking</gloss>
+<gloss xml:lang="dut">zoekactie</gloss>
+<gloss xml:lang="dut">naslag</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Nachschlagen</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Suche</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Index (eines Buches)</gloss>
+<gloss xml:lang="ger">nachschlagen</gloss>
+<gloss xml:lang="ger">konsultieren</gloss>
+<gloss xml:lang="ger">nachsehen</gloss>
+<gloss xml:lang="ger">suchen</gloss>
+<gloss xml:lang="ger">finden</gloss>
+</sense>
+<sense>
+<gloss xml:lang="hun">visszakeresés</gloss>
+<gloss xml:lang="hun">ajánlás</gloss>
+<gloss xml:lang="hun">ajánlólevél</gloss>
+<gloss xml:lang="hun">felvilágosítás</gloss>
+<gloss xml:lang="hun">hivatkozás</gloss>
+<gloss xml:lang="hun">vonatkozás</gloss>
+</sense>
+<sense>
+<gloss xml:lang="rus">(кн.)</gloss>
+<gloss xml:lang="rus">1) отыскивание (слов в словаре и т. п.)</gloss>
+<gloss xml:lang="rus">{～する} справляться (в указателе); отыскивать (слова в словаре и т. п.); обращаться к указателю</gloss>
+<gloss xml:lang="rus">2) обыск</gloss>
+<gloss xml:lang="rus">{～する} обыскивать</gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">consulta (resultado de una búsqueda hecha en un diccionario o computadora</gloss>
+<gloss xml:lang="spa">o la búsqueda en sí)</gloss>
+<gloss xml:lang="spa">búscar</gloss>
+<gloss xml:lang="spa">consultar</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1258330</ent_seq>
+<k_ele>
+<keb>犬</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf03</ke_pri>
+</k_ele>
+<k_ele>
+<keb>狗</keb>
+</k_ele>
+<r_ele>
+<reb>いぬ</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf03</re_pri>
+</r_ele>
+<r_ele>
+<reb>イヌ</reb>
+<re_nokanji/>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>dog (Canis (lupus) familiaris)</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<xref>みっこくしゃ</xref>
+<misc>&derog;</misc>
+<misc>&uk;</misc>
+<gloss>squealer</gloss>
+<gloss>rat</gloss>
+<gloss>snitch</gloss>
+<gloss>informer</gloss>
+<gloss>informant</gloss>
+<gloss>spy</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<misc>&derog;</misc>
+<gloss>loser</gloss>
+<gloss>asshole</gloss>
+</sense>
+<sense>
+<pos>&n-pref;</pos>
+<gloss>counterfeit</gloss>
+<gloss>inferior</gloss>
+<gloss>useless</gloss>
+<gloss>wasteful</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">hond</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">spion</gloss>
+</sense>
+<sense>
+<gloss xml:lang="fre">chien (Canis (lupus) familiaris)</gloss>
+</sense>
+<sense>
+<gloss xml:lang="fre">fouineur</gloss>
+<gloss xml:lang="fre">mouchard</gloss>
+</sense>
+<sense>
+<gloss xml:lang="fre">perdant</gloss>
+<gloss xml:lang="fre">raté</gloss>
+<gloss xml:lang="fre">connard</gloss>
+</sense>
+<sense>
+<gloss xml:lang="fre">contrefaçon</gloss>
+<gloss xml:lang="fre">inférieur</gloss>
+<gloss xml:lang="fre">inutile</gloss>
+<gloss xml:lang="fre">gaspillage</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Hund</gloss>
+<gloss xml:lang="ger">Hündin</gloss>
+<gloss xml:lang="ger">Rüde</gloss>
+<gloss xml:lang="ger">Welpe</gloss>
+<gloss xml:lang="ger">Wauwau</gloss>
+<gloss xml:lang="ger">Canis familiaris</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Spion</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Angeber</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">(als Präfix) unwürdig</gloss>
+<gloss xml:lang="ger">nichtsnutzig</gloss>
+<gloss xml:lang="ger">wertlos</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">(als Präfix) falsch</gloss>
+<gloss xml:lang="ger">gefälscht</gloss>
+<gloss xml:lang="ger">nachgemacht</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">(als Präfix) vergeblich</gloss>
+<gloss xml:lang="ger">verschwenderisch</gloss>
+<gloss xml:lang="ger">nutzlos</gloss>
+<gloss xml:lang="ger">fruchtlos</gloss>
+</sense>
+<sense>
+<gloss xml:lang="rus">1) собака, пёс</gloss>
+<gloss xml:lang="rus">{～の} собачий, псиный</gloss>
+<gloss xml:lang="rus">2) (прост.) шпик</gloss>
+</sense>
+<sense>
+<gloss xml:lang="slv">pes</gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">perro</gloss>
+</sense>
+<sense>
+<gloss xml:lang="swe">hund</gloss>
+<gloss xml:lang="swe">jycke</gloss>
+<gloss xml:lang="swe">byracka</gloss>
+<gloss xml:lang="swe">vovve</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1358280</ent_seq>
+<k_ele>
+<keb>食べる</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news2</ke_pri>
+<ke_pri>nf25</ke_pri>
+</k_ele>
+<k_ele>
+<keb>喰べる</keb>
+<ke_inf>&iK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>たべる</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news2</re_pri>
+<re_pri>nf25</re_pri>
+</r_ele>
+<sense>
+<pos>&v1;</pos>
+<pos>&vt;</pos>
+<gloss>to eat</gloss>
+</sense>
+<sense>
+<pos>&v1;</pos>
+<pos>&vt;</pos>
+<gloss>to live on (e.g. a salary)</gloss>
+<gloss>to live off</gloss>
+<gloss>to subsist on</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">eten</gloss>
+<gloss xml:lang="dut">opeten</gloss>
+<gloss xml:lang="dut">consumeren</gloss>
+<gloss xml:lang="dut">gebruiken</gloss>
+<gloss xml:lang="dut">nemen</gloss>
+<gloss xml:lang="dut">nuttigen</gloss>
+<gloss xml:lang="dut">verorberen</gloss>
+<gloss xml:lang="dut">naar binnen werken</gloss>
+<gloss xml:lang="dut">wegwerken</gloss>
+<gloss xml:lang="dut">{inform.} bikken</gloss>
+<gloss xml:lang="dut">{inform.} binnenslaan</gloss>
+<gloss xml:lang="dut">{i.h.b.} zich voeden met</gloss>
+<gloss xml:lang="dut">{uitdr.} de inwendige mens versterken</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">de kost verdienen</gloss>
+<gloss xml:lang="dut">aan de kost komen</gloss>
+<gloss xml:lang="dut">in zijn onderhoud voorzien</gloss>
+<gloss xml:lang="dut">leven (van)</gloss>
+</sense>
+<sense>
+<gloss xml:lang="fre">manger</gloss>
+</sense>
+<sense>
+<gloss xml:lang="fre">vivre avec (par ex. un salaire)</gloss>
+<gloss xml:lang="fre">vivre de (par ex. ses rentes)</gloss>
+<gloss xml:lang="fre">subsister grâce à</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">essen</gloss>
+<gloss xml:lang="ger">speisen</gloss>
+<gloss xml:lang="ger">zu sich nehmen</gloss>
+<gloss xml:lang="ger">fressen</gloss>
+<gloss xml:lang="ger">probieren</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">leben von</gloss>
+</sense>
+<sense>
+<gloss xml:lang="hun">kiesz</gloss>
+</sense>
+<sense>
+<gloss xml:lang="rus">1) есть</gloss>
+<gloss xml:lang="rus">2) (перен.) жить, существовать</gloss>
+</sense>
+<sense>
+<gloss xml:lang="slv">jesti</gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">comer</gloss>
+</sense>
+<sense>
+<gloss xml:lang="swe">äta</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1358340</ent_seq>
+<k_ele>
+<keb>食べ物</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf08</ke_pri>
+</k_ele>
+<k_ele>
+<keb>食べもの</keb>
+</k_ele>
+<r_ele>
+<reb>たべもの</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf08</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>food</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">eetwaar</gloss>
+<gloss xml:lang="dut">voedsel</gloss>
+<gloss xml:lang="dut">eten</gloss>
+<gloss xml:lang="dut">kost</gloss>
+<gloss xml:lang="dut">spijs</gloss>
+<gloss xml:lang="dut">voeding</gloss>
+<gloss xml:lang="dut">voedingsmiddel</gloss>
+<gloss xml:lang="dut">voedingsartikel</gloss>
+<gloss xml:lang="dut">hapje</gloss>
+<gloss xml:lang="dut">{i.h.b.} dieet</gloss>
+<gloss xml:lang="dut">{inform.} voer</gloss>
+<gloss xml:lang="dut">{inform.} vreten</gloss>
+<gloss xml:lang="dut">{inform.} bikken</gloss>
+</sense>
+<sense>
+<gloss xml:lang="fre">nourriture</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Essen</gloss>
+<gloss xml:lang="ger">Speise</gloss>
+<gloss xml:lang="ger">Lebensmittel</gloss>
+<gloss xml:lang="ger">Nahrung</gloss>
+</sense>
+<sense>
+<gloss xml:lang="hun">ennivaló</gloss>
+</sense>
+<sense>
+<gloss xml:lang="rus">еда, пища, кушанье, съестное; снедь; продукты; продовольствие</gloss>
+<gloss xml:lang="rus">{～をやる} кормить, давать поесть</gloss>
+</sense>
+<sense>
+<gloss xml:lang="slv">hrana</gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">comida</gloss>
+</sense>
+<sense>
+<gloss xml:lang="swe">mat</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1567040</ent_seq>
+<k_ele>
+<keb>戌</keb>
+<ke_pri>spec1</ke_pri>
+</k_ele>
+<r_ele>
+<reb>いぬ</reb>
+<re_pri>spec1</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>the Dog (eleventh sign of the Chinese zodiac)</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<xref>戌の刻</xref>
+<misc>&obs;</misc>
+<gloss>hour of the Dog (around 8pm, 7-9pm, or 8-10pm)</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<misc>&obs;</misc>
+<gloss>west-northwest</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<misc>&obs;</misc>
+<gloss>ninth month of the lunar calendar</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">{astrol.} Hond {naam van het 11e teken van de Chinese dierenriem}</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">jaar van de Hond</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">dag van de Hond</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">westnoordwesten</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">uur van de Hond {tussen zeven en negen uur 's avonds}</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">negende maand van het jaar</gloss>
+</sense>
+<sense>
+<gloss xml:lang="dut">honderd {codetaal onder uitbaters van antiquariaten}</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Hund</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">elftes der zwölf chin. Tierkreiszeichen</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">sieben bis neun Uhr abends</gloss>
+</sense>
+<sense>
+<gloss xml:lang="rus">1) пёс, одиннадцатый знак зодиака</gloss>
+<gloss xml:lang="rus">2) (уст.) запад-северо-запад</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2007560</ent_seq>
+<r_ele>
+<reb>おもろい</reb>
+</r_ele>
+<sense>
+<pos>&adj-i;</pos>
+<xref>面白い・1</xref>
+<dial>&ksb;</dial>
+<gloss>interesting</gloss>
+<gloss>fascinating</gloss>
+<gloss>intriguing</gloss>
+<gloss>enthralling</gloss>
+</sense>
+<sense>
+<pos>&adj-i;</pos>
+<xref>面白い・2</xref>
+<dial>&ksb;</dial>
+<gloss>amusing</gloss>
+<gloss>funny</gloss>
+<gloss>comical</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">interessant</gloss>
+<gloss xml:lang="ger">amüsant</gloss>
+<gloss xml:lang="ger">unterhaltsam</gloss>
+</sense>
+<sense>
+<gloss xml:lang="hun">szórakoztató</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2100220</ent_seq>
+<k_ele>
+<keb>蕭索</keb>
+<ke_inf>&oK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>しょうさく</reb>
+</r_ele>
+<sense>
+<pos>&adj-t;</pos>
+<gloss>lonely</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2209940</ent_seq>
+<k_ele>
+<keb>検索条件</keb>
+<ke_pri>spec1</ke_pri>
+</k_ele>
+<r_ele>
+<reb>けんさくじょうけん</reb>
+<re_pri>spec1</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<field>&comp;</field>
+<gloss>search criteria</gloss>
+</sense>
+<sense>
+<gloss xml:lang="ger">Suchbedingung</gloss>
+<gloss xml:lang="ger">Suchkriterium</gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">criterios de búsqueda</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2314760</ent_seq>
+<r_ele>
+<reb>ドム</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<field>&comp;</field>
+<gloss>DOM</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2395610</ent_seq>
+<r_ele>
+<reb>きつぷ</reb>
+<re_inf>&ik;</re_inf>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<xref>切符</xref>
+<gloss>ticket</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2395720</ent_seq>
+<r_ele>
+<reb>ホルド</reb>
+</r_ele>
+<r_ele>
+<reb>オルド</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>horde</gloss>
+</sense>
+<sense>
+<stagr>ホルド</stagr>
+<pos>&n;</pos>
+<pos>&adj-f;</pos>
+<xref>ホールド</xref>
+<gloss>hold</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2445420</ent_seq>
+<r_ele>
+<reb>シュペッツレ</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<lsource xml:lang="ger"/>
+<gloss>spaetzle</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2451740</ent_seq>
+<r_ele>
+<reb>ポエマー</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<lsource ls_wasei="y">poem-er</lsource>
+<gloss>poet</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2581090</ent_seq>
+<k_ele>
+<keb>離婚劇</keb>
+</k_ele>
+<r_ele>
+<reb>りこんげき</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>problematic divorce</gloss>
+<gloss g_type="lit">divorce drama</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2675170</ent_seq>
+<k_ele>
+<keb>ライ小麦</keb>
+</k_ele>
+<r_ele>
+<reb>ライこむぎ</reb>
+</r_ele>
+<r_ele>
+<reb>ライコムギ</reb>
+<re_nokanji/>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>triticale</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2777070</ent_seq>
+<k_ele>
+<keb>八つ子</keb>
+</k_ele>
+<k_ele>
+<keb>八歳児</keb>
+</k_ele>
+<r_ele>
+<reb>やつご</reb>
+</r_ele>
+<sense>
+<stagk>八つ子</stagk>
+<pos>&n;</pos>
+<gloss>octuplet</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<gloss>eight-year-old child</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2836549</ent_seq>
+<k_ele>
+<keb>こぶし大</keb>
+</k_ele>
+<k_ele>
+<keb>拳大</keb>
+</k_ele>
+<r_ele>
+<reb>こぶしだい</reb>
+</r_ele>
+<r_ele>
+<reb>けんだい</reb>
+<re_restr>拳大</re_restr>
+</r_ele>
+<sense>
+<pos>&adj-no;</pos>
+<gloss>fist-sized</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2839270</ent_seq>
+<r_ele>
+<reb>オンレコ</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<ant>オフレコ</ant>
+<gloss>on record</gloss>
+<gloss>on-the-record</gloss>
+</sense>
+</entry>
+</JMdict>

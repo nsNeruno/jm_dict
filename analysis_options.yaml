@@ -1,0 +1,13 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - lib/src/database/*.g.dart
+
+linter:
+  rules:
+    # Every public member of lib/ is documented, and the references inside
+    # the documentation have to resolve.
+    public_member_api_docs: true
+    comment_references: true

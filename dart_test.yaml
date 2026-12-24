@@ -1,0 +1,5 @@
+tags:
+  # Imports the complete JMdict.gz of the example app, which takes a while.
+  # Leave it out with `flutter test --exclude-tags full`.
+  full:
+    timeout: 10m

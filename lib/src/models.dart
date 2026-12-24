@@ -1,11 +1,21 @@
-import 'package:flutter/foundation.dart';
-import 'package:jm_dict/src/constants.dart';
-import 'package:kana_kit/kana_kit.dart';
-
 import 'enums.dart';
 
-final RegExp _nfRegex = RegExp(r"^nf\d{2}$",);
+/// The priority markers that make an element "common", i.e. marked "(P)" in
+/// the EDICT files.
+const Set<ReadingPriority> _commonPriorities = {
+  ReadingPriority.news1,
+  ReadingPriority.ichi1,
+  ReadingPriority.spec1,
+  ReadingPriority.spec2,
+  ReadingPriority.gai1,
+};
 
+bool _isCommon(Set<ReadingPriority>? priorities) =>
+    priorities != null && priorities.any(_commonPriorities.contains);
+
+/// A written form of an entry that uses at least one non-kana character
+/// (`<k_ele>`).
+///
 /// The kanji element, or in its absence, the reading element, is
 /// the defining component of each entry.
 /// The overwhelming majority of entries will have a single kanji
@@ -17,74 +27,34 @@ final RegExp _nfRegex = RegExp(r"^nf\d{2}$",);
 /// fields. Synonyms are not included; they may be indicated in the
 /// cross-reference field associated with the sense element.
 ///
-/// Quoted from JMdict:45-54
+/// Quoted from the JMdict DTD.
 class KanjiElement {
+  /// Creates a kanji element.
+  const KanjiElement({
+    required this.element,
+    this.information,
+    this.priorities,
+    this.frequencyOfUseRanking,
+  });
 
-  KanjiElement(this.element, Set<String>? keInf, Set<String>? kePri,)
-      : information = _information(keInf,) {
-    final pris = _priorities(kePri,);
-    priorities = pris?.elementAt(0,);
-    _nf = pris?.elementAt(1,);
-  }
-
-  static late final Map<String, KanjiInfo> _keInf = Map.fromEntries(
-    KanjiInfo.values.map(
-          (e) => MapEntry(describeEnum(e,), e,),
-    ),
-  );
-
-  static Set<KanjiInfo>? _information(Set<String>? keInf,) {
-    if (keInf != null) {
-      return keInf.map((e) => _keInf[e],).whereType<KanjiInfo>().toSet();
-    }
-  }
-
-  static List<dynamic>? _priorities(Set<String>? kePri,) {
-    if (kePri != null) {
-      final pris = <ReadingPriority>{};
-      int? nf;
-      final priorities = Map.fromEntries(
-        ReadingPriority.values.map(
-          (e) => MapEntry(
-            describeEnum(e,), e,
-          ),
-        ),
-      );
-      kePri.forEach(
-        (pri) {
-          if (_nfRegex.hasMatch(pri,)) {
-            nf ??= int.parse(pri.substring(2, 4,),);
-            pris.add(
-              ReadingPriority.nf,
-            );
-          } else {
-            final _pri = priorities[pri];
-            if (_pri != null) {
-              pris.add(_pri,);
-            }
-          }
-        },
-      );
-      return [pris, nf,];
-    }
-  }
-
+  /// The word or short phrase itself (`<keb>`).
+  ///
   /// This element will contain a word or short phrase in Japanese
   /// which is written using at least one non-kana character (usually kanji,
   /// but can be other characters). The valid characters are
   /// kanji, kana, related characters such as chouon and kurikaeshi, and
   /// in exceptional cases, letters from other alphabets.
   ///
-  /// Quoted from JMdict:57-61
+  /// Quoted from the JMdict DTD.
   final String element;
 
-  /// This is a coded information field related specifically to the
-  /// orthography of the keb, and will typically indicate some unusual
-  /// aspect, such as okurigana irregularity.
-  ///
-  /// Quoted from JMdict:64-66
+  /// Unusual aspects of the orthography of [element], such as an okurigana
+  /// irregularity (`<ke_inf>`), or `null` when there are none.
   final Set<KanjiInfo>? information;
 
+  /// The word-frequency references [element] appears in (`<ke_pri>`), or
+  /// `null` when it appears in none.
+  ///
   /// Records information about the relative priority of the entry, and consist
   /// of codes indicating the word appears in various references which
   /// can be taken as an indication of the frequency with which the word
@@ -92,17 +62,31 @@ class KanjiElement {
   /// want to concentrate on entries of a particular priority, or to
   /// generate subset files.
   ///
-  /// Quoted from JMdict:69-75
-  late final Set<ReadingPriority>? priorities;
+  /// Quoted from the JMdict DTD.
+  final Set<ReadingPriority>? priorities;
 
-  int? _nf;
-  /// See [ReadingPriority.nf]
-  int? get frequencyOfUseRanking => _nf;
+  /// The frequency-of-use ranking of [element], or `null` when [priorities]
+  /// does not contain [ReadingPriority.nf].
+  ///
+  /// `1` stands for the 500 most used words of the "wordfreq" file, `2` for
+  /// the next 500, and so on up to `48`.
+  final int? frequencyOfUseRanking;
 
+  /// Whether this written form is common, i.e. marked "(P)" in the EDICT
+  /// files.
+  ///
+  /// That is the case when [priorities] contains [ReadingPriority.news1],
+  /// [ReadingPriority.ichi1], [ReadingPriority.spec1], [ReadingPriority.spec2]
+  /// or [ReadingPriority.gai1].
+  bool get isCommon => _isCommon(priorities);
+
+  /// Returns [element].
   @override
   String toString() => element;
 }
 
+/// A reading of an entry in kana (`<r_ele>`).
+///
 /// The reading element typically contains the valid readings
 /// of the word(s) in the kanji element using modern kanadzukai.
 /// Where there are multiple reading elements, they will typically be
@@ -110,370 +94,223 @@ class KanjiElement {
 /// kanji element, i.e. in the case of a word or phrase written
 /// entirely in kana, these elements will define the entry.
 ///
-/// Quoted from JMdict:101-106
+/// Quoted from the JMdict DTD.
 class ReadingElement {
+  /// Creates a reading element.
+  const ReadingElement({
+    required this.element,
+    required this.romaji,
+    this.readingRestrictions,
+    this.information,
+    this.priorities,
+    this.frequencyOfUseRanking,
+    this.noKanji = false,
+  });
 
-  ReadingElement(this.element, this.readingRestrictions, Set<String>? reInf, Set<String>? rePri, [this.noKanji = false])
-      : information = _information(reInf,) {
-    final pris = _priorities(rePri,);
-    priorities = pris?.elementAt(0,);
-    _nf = pris?.elementAt(1,);
-  }
-
-  static late final Map<String, ReadingInfo> _reInf = Map.fromEntries(
-    ReadingInfo.values.map(
-      (e) => MapEntry(
-        describeEnum(e,), e,
-      ),
-    ),
-  );
-
-  static Set<ReadingInfo>? _information(Set<String>? reInf,) {
-    if (reInf != null) {
-      return reInf.map((e) => _reInf[e],).whereType<ReadingInfo>().toSet();
-    }
-  }
-
-  static List<dynamic>? _priorities(Set<String>? rePri,) {
-    if (rePri != null) {
-      final pris = <ReadingPriority>{};
-      int? nf;
-      final priorities = Map.fromEntries(
-        ReadingPriority.values.map(
-          (e) => MapEntry(describeEnum(e,), e,),
-        ),
-      );
-      rePri.forEach(
-        (pri) {
-          if (_nfRegex.hasMatch(pri,)) {
-            nf ??= int.parse(pri.substring(2, 4,),);
-            pris.add(
-              ReadingPriority.nf,
-            );
-          } else {
-            final _pri = priorities[pri];
-            if (_pri != null) {
-              pris.add(_pri,);
-            }
-          }
-        },
-      );
-      return [pris,nf,];
-    }
-  }
-
+  /// The reading itself (`<reb>`).
+  ///
   /// This element content is restricted to kana and related
   /// characters such as chouon and kurikaeshi. Kana usage will be
-  /// consistent between the keb and reb elements; e.g. if the [KanjiElement.element]
-  /// contains katakana, so too will the [ReadingElement.element].
+  /// consistent between the keb and reb elements; e.g. if the
+  /// [KanjiElement.element] contains katakana, so too will the
+  /// [ReadingElement.element].
   ///
-  /// Quoted from JMdict:109-112
+  /// Quoted from the JMdict DTD.
   final String element;
 
-  /// This element is used to indicate when the reading only applies
-  /// to a subset of the [KanjiElement.element] elements in the entry. In its absence, all
-  /// readings apply to all kanji elements. The contents of this element
-  /// must exactly match those of one of the [KanjiElement.element] elements.
+  /// The Hepburn romanisation of [element], in lower case.
   ///
-  /// Quoted from JMdict:122-125
+  /// It is produced when the dictionary is imported and is what a romaji
+  /// keyword is compared with. Long vowels are spelled out, so `ラーメン`
+  /// becomes `raamen` and `とうきょう` becomes `toukyou`.
+  final String romaji;
+
+  /// The [KanjiElement.element]s this reading applies to (`<re_restr>`), or
+  /// `null` when it applies to all kanji elements of the entry.
+  ///
+  /// This element is used to indicate when the reading only applies
+  /// to a subset of the keb elements in the entry. In its absence, all
+  /// readings apply to all kanji elements. The contents of this element
+  /// must exactly match those of one of the keb elements.
+  ///
+  /// Quoted from the JMdict DTD.
   final Set<String>? readingRestrictions;
 
-  /// General coded information pertaining to the specific reading.
-  /// Typically it will be used to indicate some unusual aspect of
-  /// the reading.
-  ///
-  /// Quoted from JMdict:128-130
+  /// Unusual aspects of the reading (`<re_inf>`), or `null` when there are
+  /// none.
   final Set<ReadingInfo>? information;
 
-  /// See [KanjiElement.priorities]
-  late final Set<ReadingPriority>? priorities;
+  /// The word-frequency references [element] appears in (`<re_pri>`), or
+  /// `null` when it appears in none.
+  ///
+  /// See [KanjiElement.priorities].
+  final Set<ReadingPriority>? priorities;
 
+  /// The frequency-of-use ranking of [element], or `null` when [priorities]
+  /// does not contain [ReadingPriority.nf].
+  ///
+  /// See [KanjiElement.frequencyOfUseRanking].
+  final int? frequencyOfUseRanking;
+
+  /// Whether [element] cannot be regarded as a true reading of the kanji
+  /// (`<re_nokanji>`).
+  ///
   /// This element, which will usually have a null value, indicates
-  /// that the reb, while associated with the [KanjiElement.element], cannot be regarded
+  /// that the reb, while associated with the keb, cannot be regarded
   /// as a true reading of the kanji. It is typically used for words
   /// such as foreign place names, gairaigo which can be in kanji or
   /// katakana, etc.
   ///
-  /// Quoted from JMdict:115-119
-  /// Current implementation defaults to false when this element is not defined
+  /// Quoted from the JMdict DTD. It is `false` when the file does not carry
+  /// the element.
   final bool noKanji;
 
-  int? _nf;
+  /// Whether this reading is common, see [KanjiElement.isCommon].
+  bool get isCommon => _isCommon(priorities);
 
-  /// See [KanjiElement.frequencyOfUseRanking]
-  int? get frequencyOfUseRanking => _nf;
+  /// The romaji reading of this element.
+  @Deprecated('Use romaji instead')
+  String get toRomaji => romaji;
 
+  /// Returns [element].
   @override
   String toString() => element;
-
-  /// Romaji reading of this element
-  String get toRomaji => KanaKit().toRomaji(element,);
 }
 
-late final Map<String, SenseLanguage> _lang = Map.fromEntries(
-  SenseLanguage.values.map(
-    (e) => MapEntry(describeEnum(e,), e,),
-  ),
-);
-
-SenseLanguage _language(String? lang,) {
-  if (lang != null) {
-    final sLang = _lang[lang];
-    if (sLang != null) {
-      return sLang;
-    }
-  }
-  return SenseLanguage.eng;
-}
-
+/// The source word of a loanword (`<lsource>`).
+///
 /// This element records the information about the source
 /// language(s) of a loan-word/gairaigo. If the source language is other
-/// than English, the language is indicated by the [SenseLanguageSource.language] attribute.
+/// than English, the language is indicated by the
+/// [SenseLanguageSource.language] attribute.
 /// The element value (if any) is the source word or phrase.
 ///
-/// Quoted from JMdict:174-177
+/// Quoted from the JMdict DTD.
 class SenseLanguageSource {
+  /// Creates a loanword source.
+  const SenseLanguageSource({
+    required this.languageCode,
+    this.source,
+    this.type = SourceLanguageType.full,
+    this.isWasei = false,
+  });
 
-  SenseLanguageSource(this.source, String? lang, String? lsType, [this.isWasei = false,])
-      : language = _language(lang,),
-        type = _type(lsType,);
+  /// The source word or phrase, or `null` when JMdict only records the
+  /// language the word was borrowed from.
+  final String? source;
 
-  static late final Map<String, SourceLanguageType> _lsType = Map.fromEntries(
-    SourceLanguageType.values.map(
-      (e) => MapEntry(describeEnum(e,), e,),
-    ),
-  );
+  /// The three-letter ISO 639-2/B code of the language the word was borrowed
+  /// from, e.g. `ger`.
+  ///
+  /// It is `eng` when the file does not state a language.
+  final String languageCode;
 
-  static SourceLanguageType _type(String? lsType,) {
-    if (lsType != null) {
-      final __type = _lsType[lsType];
-      if (__type != null) {
-        return __type;
-      }
-    }
-    return SourceLanguageType.full;
-  }
-
-  /// The source word or phrase
-  final String source;
-
+  /// The language the word was borrowed from.
+  ///
   /// Defines the language(s) from which
   /// a loanword is drawn. It will be coded using the three-letter language
-  /// code from the ISO 639-2 standard. When absent, the value [SenseLanguage.eng]
-  /// (i.e. English) is the default value. The bibliographic (B) codes are used.
+  /// code from the ISO 639-2 standard. When absent, the value
+  /// [SenseLanguage.eng] (i.e. English) is the default value. The
+  /// bibliographic (B) codes are used.
   ///
-  /// Quoted from JMdict:180-183
-  final SenseLanguage language;
+  /// Quoted from the JMdict DTD. It is [SenseLanguage.und] when this version
+  /// of the package does not know [languageCode].
+  SenseLanguage get language =>
+      SenseLanguage.fromCode(languageCode) ?? SenseLanguage.und;
 
-  /// Indicates whether the lsource element
-  /// fully or partially describes the source word or phrase of the
-  /// loanword. If absent, it will have the implied value of [SourceLanguageType.full].
-  /// Otherwise it will contain [SourceLanguageType.part].
-  ///
-  /// Quoted from JMdict:185-188
+  /// Whether [source] fully or partially describes the source of the
+  /// loanword (`ls_type`).
   final SourceLanguageType type;
 
-  /// Indicates that the Japanese word
-  /// has been constructed from words in the source language, and
-  /// not from an actual phrase in that language. Most commonly used to
-  /// indicate "waseieigo".
+  /// Whether the Japanese word has been constructed from words of the source
+  /// language rather than borrowed from an actual phrase of it (`ls_wasei`).
   ///
-  /// Quoted from JMdict:190-193
+  /// Most commonly used to indicate "waseieigo".
   final bool isWasei;
 
+  /// Returns the language code followed by [source], e.g. `(ger) Arbeit`.
   @override
-  String toString() => "(${describeEnum(language,)}) $source";
+  String toString() =>
+      source == null ? '($languageCode)' : '($languageCode) $source';
 }
 
+/// A target-language word or phrase equivalent to the Japanese word
+/// (`<gloss>`).
+///
 /// Within each sense will be one or more "glosses", i.e.
 /// target-language words or phrases which are equivalents to the
 /// Japanese word. This element would normally be present, however it
 /// may be omitted in entries which are purely for a cross-reference.
 ///
-/// Quoted from JMdict:199-202
+/// Quoted from the JMdict DTD.
 class SenseGlossary {
+  /// Creates a glossary.
+  const SenseGlossary({
+    required this.text,
+    required this.languageCode,
+    this.type,
+  });
 
-  SenseGlossary(this.text, String? lang, String? gType,)
-      : language = _language(lang,),
-        type = gType != null ? _gType[gType] : null;
-
-  static late final Map<String, GlossaryType> _gType = Map<String, GlossaryType>.fromEntries(
-    GlossaryType.values.map(
-      (e) => MapEntry(describeEnum(e,), e,),
-    ),
-  );
-
-  /// The words or phrase of the glossary
+  /// The words or phrase of the glossary.
   final String text;
 
-  /// Defines the target language of the glossary.
-  /// It will be coded using the three-letter language code from
-  /// the ISO 639 standard. When absent, the value [SenseLanguage.eng]
-  /// (i.e. English) is the default value.
-  ///
-  /// Quoted from JMdict:205-208
-  final SenseLanguage language;
+  /// The three-letter ISO 639-2/B code of the language [text] is written in,
+  /// e.g. `eng`.
+  final String languageCode;
 
-  /// Specifies that the glossary is of a particular type
-  /// See [GlossaryType]
+  /// The language [text] is written in.
+  ///
+  /// It is [SenseLanguage.und] when this version of the package does not know
+  /// [languageCode].
+  SenseLanguage get language =>
+      SenseLanguage.fromCode(languageCode) ?? SenseLanguage.und;
+
+  /// The particular kind of this glossary (`g_type`), or `null` for a plain
+  /// translation.
   final GlossaryType? type;
 
+  /// Returns the language code followed by [text], e.g. `eng dog`.
   @override
-  String toString() => "${describeEnum(language,)} $text";
+  String toString() => '$languageCode $text';
 }
 
+/// One meaning of an entry (`<sense>`).
+///
 /// The sense element will record the translational equivalent
 /// of the Japanese word, plus other related information. Where there
 /// are several distinctly different meanings of the word, multiple
 /// sense elements will be employed.
 ///
-/// Quoted from JMdict:135-138
+/// Quoted from the JMdict DTD. In the multilingual JMdict file every sense
+/// holds glossaries of a single language, and only the English senses carry
+/// [partOfSpeeches], [fields], [miscellaneous] and [dialects].
 class SenseElement {
+  /// Creates a sense.
+  const SenseElement({
+    required this.glossaries,
+    this.kanjiRestrictions,
+    this.readingRestrictions,
+    this.crossReferences,
+    this.antonyms,
+    this.partOfSpeeches,
+    this.fields,
+    this.miscellaneous,
+    this.information,
+    this.languageSources,
+    this.dialects,
+  });
 
-  SenseElement(
-      this.kanjiRestrictions,
-      this.readingRestrictions,
-      this.crossReferences,
-      this.antonyms,
-      Set<String>? pos,
-      Set<String>? field,
-      Set<String>? misc,
-      this.information,
-      Set<String>? lSource,
-      Set<String>? dial,
-      Set<String> gloss,
-      )
-      : partOfSpeeches = _partOfSpeeches(pos,),
-        fields = _fields(field,),
-        miscellaneous = _miscellaneous(misc,),
-        dialects = _dialects(dial,),
-        languageSources = _lSource(lSource,),
-        glossaries = _glossaries(gloss,);
-
-  static late final Map<String, PartOfSpeech> _pos = Map<String, PartOfSpeech>.fromEntries(
-    PartOfSpeech.values.map(
-      (e) => MapEntry(describeEnum(e,).replaceAll("_", "-"), e,),
-    ),
-  );
-
-  static Set<PartOfSpeech>? _partOfSpeeches(Set<String>? pos,) {
-    if (pos != null) {
-      return Set<PartOfSpeech>.from(
-        pos.map((e) => _pos[e],).whereType<PartOfSpeech>(),
-      );
-    }
-  }
-
-  static late final Map<String, SenseField> _field = Map<String, SenseField>.fromEntries(
-    SenseField.values.map(
-      (e) => MapEntry(describeEnum(e,), e,),
-    ),
-  );
-
-  static Set<SenseField>? _fields(Set<String>? field,) {
-    if (field != null) {
-      return Set<SenseField>.from(
-        field.map((e) => _field[e],).whereType<SenseField>(),
-      );
-    }
-  }
-
-  static late final Map<String, SenseMiscellaneous> _misc = Map<String, SenseMiscellaneous>.fromEntries(
-    SenseMiscellaneous.values.map(
-      (e) => MapEntry(describeEnum(e,).replaceAll("_", "-"), e,),
-    ),
-  );
-
-  static Set<SenseMiscellaneous>? _miscellaneous(Set<String>? misc,) {
-    if (misc != null) {
-      return Set<SenseMiscellaneous>.from(
-        misc.map((e) => _misc[e],).whereType<SenseMiscellaneous>(),
-      );
-    }
-  }
-
-  static late final Map<String, Dialect> _dial = Map<String, Dialect>.fromEntries(
-    Dialect.values.map(
-      (e) => MapEntry(describeEnum(e,), e,),
-    ),
-  );
-
-  static Set<Dialect>? _dialects(Set<String>? dial,) {
-    if (dial != null) {
-      return Set<Dialect>.from(
-        dial.map((e) => _dial[e],).whereType<Dialect>(),
-      );
-    }
-  }
-
-  static Set<SenseLanguageSource>? _lSource(Set<String>? lSource,) {
-    if (lSource != null) {
-      final languageSources = <SenseLanguageSource>{};
-      for (String _lSource in lSource) {
-        String? source;
-        String? lang;
-        String? lsType;
-        bool isWasei = false;
-        final lSourceSplit = _lSource.split(ATTR_DELIMITER,);
-        for (String item in lSourceSplit) {
-          if (item.indexOf("lang=") == 0) {
-            lang ??= item.replaceFirst("lang=", "",);
-          } else if (item.indexOf("type=") == 0) {
-            lsType ??= item.replaceFirst("type=", "",);
-          } else if (item == "_wasei_") {
-            isWasei = true;
-          } else if (item.isNotEmpty) {
-            source ??= item;
-          }
-          if (source != null && lang != null && lsType != null && isWasei) {
-            break;
-          }
-        }
-        if (source != null) {
-          languageSources.add(
-            SenseLanguageSource(source, lang, lsType, isWasei,),
-          );
-        }
-      }
-      return languageSources;
-    }
-  }
-
-  static Set<SenseGlossary> _glossaries(Set<String> gloss,) {
-    final glossaries = <SenseGlossary>{};
-    for (String _gloss in gloss) {
-      String? text;
-      String? lang;
-      String? gType;
-      final glossSplit = _gloss.split(ATTR_DELIMITER,);
-      for (String item in glossSplit) {
-        if (item.indexOf("lang=") == 0) {
-          lang ??= item.replaceFirst("lang=", "",);
-        } else if (item.indexOf("type=") == 0) {
-          gType ??= item.replaceFirst("type=", "",);
-        } else if (item.isNotEmpty) {
-          text ??= item;
-        }
-        if (text != null && lang != null && gType != null) {
-          break;
-        }
-      }
-      if (text != null) {
-        glossaries.add(
-          SenseGlossary(text, lang, gType,),
-        );
-      }
-    }
-    return glossaries;
-  }
-
-  /// These elements, if present, indicate that the sense is restricted
-  /// to the lexeme represented by the [KanjiElement.element] and/or [ReadingElement.element].
-  ///
-  /// Quoted from JMdict:142-143
+  /// The [KanjiElement.element]s this sense is restricted to (`<stagk>`), or
+  /// `null` when it applies to all of them.
   final Set<String>? kanjiRestrictions;
+
+  /// The [ReadingElement.element]s this sense is restricted to (`<stagr>`),
+  /// or `null` when it applies to all of them.
   final Set<String>? readingRestrictions;
 
+  /// Entries with a similar or related meaning (`<xref>`), or `null` when
+  /// there are none.
+  ///
   /// This element is used to indicate a cross-reference to another
   /// entry with a similar or related meaning or sense. The content of
   /// this element is typically a [KanjiElement.element] or
@@ -485,82 +322,104 @@ class SenseElement {
   /// cross-reference. The target [KanjiElement.element] or
   /// [ReadingElement.element] must not contain a centre-dot.
   ///
-  /// Quoted from JMdict:145-151
+  /// Quoted from the JMdict DTD.
   final Set<String>? crossReferences;
 
-  /// This element is used to indicate another entry which is an
-  /// antonym of the current [JMDictEntry]/[SenseElement]. The content of
-  /// this element must exactly match that of a [KanjiElement.element] or
-  /// [ReadingElement.element] in another entry.
+  /// Entries that are antonyms of this sense (`<ant>`), or `null` when there
+  /// are none.
   ///
-  /// Quoted from JMdict:154-156
+  /// The content of each item matches a [KanjiElement.element] or
+  /// [ReadingElement.element] of another entry.
   final Set<String>? antonyms;
 
-  /// Part-of-speech information about the [JMDictEntry]/[SenseElement]. Should use
-  /// appropriate entity codes. In general where there are multiple senses
-  /// in an entry, the part-of-speech of an earlier sense will apply to
-  /// later [SenseElement]s unless there is a new part-of-speech indicated.
-  ///
-  /// Quoted from JMdict:159-162
+  /// The parts of speech of this sense (`<pos>`), or `null` when the file
+  /// states none.
   final Set<PartOfSpeech>? partOfSpeeches;
 
-  /// Information about the field of application of the [JMDictEntry]/[SenseElement].
-  /// When absent, general application is implied. Entity coding for
-  /// specific fields of application.
-  ///
-  /// Quoted from JMdict:165-167
+  /// The fields of application of this sense (`<field>`), or `null` when it
+  /// is of general application.
   final Set<SenseField>? fields;
+
+  /// Whether this sense is of general application, i.e. has no [fields].
   bool get isGeneral => fields?.isNotEmpty != true;
 
-  /// This element is used for other relevant information about
-  /// the [JMDictEntry]/[SenseElement]. As with part-of-speech,
-  /// information will usually apply to several senses.
-  ///
-  /// Quoted from JMdict:169-171
+  /// Other relevant information about this sense (`<misc>`), or `null` when
+  /// there is none.
   final Set<SenseMiscellaneous>? miscellaneous;
 
+  /// Free-text remarks about this sense (`<s_inf>`), or `null` when there are
+  /// none.
+  ///
   /// The sense-information elements provided for additional
   /// information to be recorded about a [SenseElement]. Typical usage would
   /// be to indicate such things as level of currency of a sense, the
   /// regional variations, etc.
   ///
-  /// Quoted from JMdict:225-228
+  /// Quoted from the JMdict DTD.
   final Set<String>? information;
 
-  /// This element records the information about the source
-  /// language(s) of a loan-word/gairaigo. If the source language is other
-  /// than English, the language is indicated by the [SenseLanguageSource.language] attribute.
-  /// The [SenseLanguageSource.source] value (if any) is the source word or phrase.
-  ///
-  /// Quoted from JMdict:174-177
+  /// The source words this loanword was taken from (`<lsource>`), or `null`
+  /// when the sense is not a loanword.
   final Set<SenseLanguageSource>? languageSources;
 
-  /// For words specifically associated with regional dialects in
-  /// Japanese, the entity code for that dialect, e.g. [Dialect.ksb] for Kansaiben.
-  ///
-  /// Quoted from JMdict:195-196
+  /// The regional dialects this sense is associated with (`<dial>`), or
+  /// `null` when there are none.
   final Set<Dialect>? dialects;
 
-  /// See [SenseGlossary]
+  /// The translations of this sense, in the order of the file.
+  ///
+  /// It is empty for the rare senses that only hold a cross-reference.
   final Set<SenseGlossary> glossaries;
 }
 
+/// A word or phrase of the dictionary (`<entry>`).
+///
 /// Entries consist of kanji elements, reading elements,
 /// general information and sense elements. Each entry must have at
 /// least one reading element and one sense element. Others are optional.
 ///
-/// Quoted from JMdict:37-39
-abstract class JMDictEntry {
+/// Quoted from the JMdict DTD.
+class JMDictEntry {
+  /// Creates an entry.
+  const JMDictEntry({
+    required this.entrySequence,
+    required this.readingElements,
+    required this.senseElements,
+    this.kanjiElements,
+  });
 
-  /// A unique numeric sequence number for each entry (unsigned integer)
-  int get entrySequence;
+  /// The unique sequence number of the entry (`<ent_seq>`).
+  final int entrySequence;
 
-  /// An entry may or may not contains [KanjiElement]s
-  Set<KanjiElement>? get kanjiElements;
+  /// The written forms of the entry that use non-kana characters, or `null`
+  /// when the word is written in kana only.
+  final Set<KanjiElement>? kanjiElements;
 
-  /// An entry must have at least one [ReadingElement]
-  Set<ReadingElement> get readingElements;
+  /// The readings of the entry. There is always at least one.
+  final Set<ReadingElement> readingElements;
 
-  /// An entry must have at least one [SenseElement] with at least one [SenseGlossary]
-  Set<SenseElement> get senseElements;
+  /// The meanings of the entry.
+  ///
+  /// There is always at least one, unless the search asked for glossary
+  /// languages the entry has no sense in.
+  final Set<SenseElement> senseElements;
+
+  /// Whether any written form or reading of the entry is common, see
+  /// [KanjiElement.isCommon].
+  bool get isCommon =>
+      readingElements.any((element) => element.isCommon) ||
+      (kanjiElements?.any((element) => element.isCommon) ?? false);
+
+  /// Returns the first written form and reading, e.g. `検索 (けんさく)`.
+  @override
+  String toString() {
+    final reading = readingElements.isEmpty ? null : readingElements.first;
+    final kanji = kanjiElements == null || kanjiElements!.isEmpty
+        ? null
+        : kanjiElements!.first;
+    if (kanji == null) {
+      return '${reading ?? entrySequence}';
+    }
+    return reading == null ? '$kanji' : '$kanji ($reading)';
+  }
 }
