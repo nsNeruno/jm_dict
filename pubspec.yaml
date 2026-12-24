@@ -1,6 +1,6 @@
 name: jm_dict
 description: Implementation of the Open Source JMdict Japanese Dictionary Project as a Flutter plugin.
-version: 0.2.0
+version: 1.0.0
 repository: https://github.com/nsNeruno/jm_dict
 
 environment:
