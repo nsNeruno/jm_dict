@@ -1318,23 +1318,5 @@ enum ReadingPriority {
   /// The ranking itself, where `1` stands for the 500 most used words, `2`
   /// for the next 500 and so on, is [KanjiElement.frequencyOfUseRanking] or
   /// [ReadingElement.frequencyOfUseRanking].
-  nf;
-
-  static final Map<String, ReadingPriority> _byCode = {
-    for (final value in values) value.name: value,
-  };
-
-  /// Returns the [ReadingPriority] for a `ke_pri`/`re_pri` [code], or `null`
-  /// when the code is unknown.
-  ///
-  /// Every `nfxx` code maps to [nf].
-  static ReadingPriority? fromCode(String code) =>
-      _nfPattern.hasMatch(code) ? nf : _byCode[code];
-
-  /// Returns the ranking carried by an `nfxx` [code], or `null` for any other
-  /// code.
-  static int? rankingOf(String code) =>
-      _nfPattern.hasMatch(code) ? int.parse(code.substring(2)) : null;
-
-  static final RegExp _nfPattern = RegExp(r'^nf\d{2}$');
+  nf,
 }

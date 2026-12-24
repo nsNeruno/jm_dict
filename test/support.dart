@@ -91,6 +91,12 @@ Map<String, List<String>> unknownCodes(String path) {
       'SELECT DISTINCT j.value AS v FROM $table t, json_each(t.$column_) j',
     );
 
+    // The `nfxx` codes all stand for [ReadingPriority.nf].
+    final ranking = RegExp(r'^nf\d{2}$');
+    final priorities = ReadingPriority.values.asNameMap();
+    Object? priority(String code) =>
+        ranking.hasMatch(code) ? ReadingPriority.nf : priorities[code];
+
     final kinds = <String, (Set<String>, Object? Function(String))>{
       'pos': (list('senses', 'parts_of_speech'), PartOfSpeech.fromCode),
       'field': (list('senses', 'fields'), SenseField.fromCode),
@@ -98,14 +104,8 @@ Map<String, List<String>> unknownCodes(String path) {
       'dial': (list('senses', 'dialects'), Dialect.fromCode),
       'ke_inf': (list('kanji_elements', 'information'), KanjiInfo.fromCode),
       're_inf': (list('reading_elements', 'information'), ReadingInfo.fromCode),
-      'ke_pri': (
-        list('kanji_elements', 'priorities'),
-        ReadingPriority.fromCode,
-      ),
-      're_pri': (
-        list('reading_elements', 'priorities'),
-        ReadingPriority.fromCode,
-      ),
+      'ke_pri': (list('kanji_elements', 'priorities'), priority),
+      're_pri': (list('reading_elements', 'priorities'), priority),
       'g_type': (
         column('SELECT DISTINCT type AS v FROM glosses WHERE type IS NOT NULL'),
         GlossaryType.fromCode,

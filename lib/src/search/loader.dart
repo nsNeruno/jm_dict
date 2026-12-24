@@ -101,13 +101,29 @@ Set<T>? _tags<T extends Object>(
   T? Function(String code) fromCode,
 ) => _setOrNull(codes?.map(fromCode).nonNulls);
 
-int? _ranking(List<String>? priorities) =>
-    priorities?.map(ReadingPriority.rankingOf).nonNulls.firstOrNull;
+/// Matches the `nfxx` priority codes, which carry a frequency ranking.
+final RegExp _rankingPattern = RegExp(r'^nf(\d{2})$');
+
+final Map<String, ReadingPriority> _prioritiesByCode = ReadingPriority.values
+    .asNameMap();
+
+/// The marker a `ke_pri`/`re_pri` [code] stands for. Every `nfxx` code is
+/// [ReadingPriority.nf].
+ReadingPriority? _priority(String code) => _rankingPattern.hasMatch(code)
+    ? ReadingPriority.nf
+    : _prioritiesByCode[code];
+
+/// The ranking of the first `nfxx` code among [priorities].
+int? _ranking(List<String>? priorities) => priorities
+    ?.map(_rankingPattern.firstMatch)
+    .nonNulls
+    .map((match) => int.parse(match[1]!))
+    .firstOrNull;
 
 KanjiElement _kanji(KanjiRow row) => KanjiElement(
   element: row.element,
   information: _tags(row.information, KanjiInfo.fromCode),
-  priorities: _tags(row.priorities, ReadingPriority.fromCode),
+  priorities: _tags(row.priorities, _priority),
   frequencyOfUseRanking: _ranking(row.priorities),
 );
 
@@ -116,7 +132,7 @@ ReadingElement _reading(ReadingRow row) => ReadingElement(
   romaji: row.romaji,
   readingRestrictions: _setOrNull(row.restrictions),
   information: _tags(row.information, ReadingInfo.fromCode),
-  priorities: _tags(row.priorities, ReadingPriority.fromCode),
+  priorities: _tags(row.priorities, _priority),
   frequencyOfUseRanking: _ranking(row.priorities),
   noKanji: row.noKanji,
 );

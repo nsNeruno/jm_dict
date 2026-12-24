@@ -126,7 +126,7 @@ int priorityScore(Iterable<String> markers) {
 ///
 /// This is what lets `JMdict.gz` and the plain `JMdict` XML file be used
 /// interchangeably.
-Stream<String> decodeDictionary(Stream<List<int>> bytes) =>
+Stream<String> _decodeDictionary(Stream<List<int>> bytes) =>
     Stream<String>.eventTransformed(bytes, _SniffingSink.new);
 
 class _SniffingSink implements EventSink<List<int>> {
@@ -193,7 +193,7 @@ Future<int> runImport(ImportRequest request) async {
     final bytes = await _open(request.source, client, progress);
     final writer = _Writer(database, request);
     final parser = JMdictParser(onEntry: writer.add);
-    final events = dictionaryEvents(decodeDictionary(bytes));
+    final events = dictionaryEvents(_decodeDictionary(bytes));
 
     await database.transaction(() async {
       for (final table in database.contentTables.reversed) {

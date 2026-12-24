@@ -49,9 +49,6 @@ bool isKanji(int rune) =>
 bool containsJapanese(String text) =>
     text.runes.any((rune) => isKana(rune) || isKanji(rune));
 
-/// Whether [text] contains a kana character.
-bool containsKana(String text) => text.runes.any(isKana);
-
 /// Folds [text] into the form the `normalized` columns of the database hold.
 ///
 /// Katakana becomes hiragana, full-width ASCII becomes plain ASCII and letters
