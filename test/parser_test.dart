@@ -150,6 +150,90 @@ void main() {
     expect(parsed.senses.single.glosses.single.text, 'a');
   });
 
+  group('a document arriving in pieces', () {
+    /// Everything the parser read from an entry, for comparing two parses.
+    List<Object?> describe(ParsedEntry entry) => [
+      entry.sequence,
+      for (final kanji in entry.kanji)
+        [kanji.element, kanji.information, kanji.priorities],
+      for (final reading in entry.readings)
+        [
+          reading.element,
+          reading.noKanji,
+          reading.restrictions,
+          reading.information,
+          reading.priorities,
+        ],
+      for (final sense in entry.senses)
+        [
+          sense.kanjiRestrictions,
+          sense.readingRestrictions,
+          sense.crossReferences,
+          sense.antonyms,
+          sense.partsOfSpeech,
+          sense.fields,
+          sense.miscellaneous,
+          sense.information,
+          sense.dialects,
+          for (final source in sense.languageSources)
+            [source.text, source.language, source.partial, source.wasei],
+          for (final gloss in sense.glosses)
+            [gloss.text, gloss.language, gloss.type],
+        ],
+    ];
+
+    Iterable<String> pieces(String text, int size) sync* {
+      // Cut between code points, as a UTF-8 decoder would.
+      final runes = text.runes.toList();
+      for (var start = 0; start < runes.length; start += size) {
+        final end = start + size;
+        yield String.fromCharCodes(
+          runes,
+          start,
+          end < runes.length ? end : runes.length,
+        );
+      }
+    }
+
+    Future<List<ParsedEntry>> parsePieces(Iterable<String> pieces) async {
+      final collected = <ParsedEntry>[];
+      final parser = JMdictParser(onEntry: collected.add);
+      await for (final events in dictionaryEvents(
+        Stream.fromIterable(pieces),
+      )) {
+        events.forEach(parser.add);
+      }
+      return collected;
+    }
+
+    test('decodes an entity that is cut in two', () async {
+      final parsed = await parsePieces([
+        '<JMdict><entry><ent_seq>1</ent_seq><r_ele><reb>あ</reb></r_ele>'
+            '<sense><pos>&n',
+        ';</pos><pos>&',
+        'vs;</pos><gloss>R&am',
+        'p;D</gloss></sense></entry></JMdict>',
+      ]);
+      final sense = parsed.single.senses.single;
+      expect(sense.partsOfSpeech, ['n', 'vs']);
+      expect(sense.glosses.single.text, 'R&D');
+    });
+
+    test('reads the same entries however the document is cut', () async {
+      final document = sampleFile.readAsStringSync();
+      final expected = entries.map(describe).toList();
+      // With a size of 1 every entity, tag and attribute is cut everywhere.
+      for (final size in [1, 2, 3, 7, 64, 4096]) {
+        final parsed = await parsePieces(pieces(document, size));
+        expect(
+          parsed.map(describe).toList(),
+          expected,
+          reason: 'pieces of $size characters',
+        );
+      }
+    });
+  });
+
   group('priorityScore', () {
     test('uses the best frequency ranking', () {
       expect(priorityScore(['ichi1', 'news1', 'nf03', 'nf10']), 3);

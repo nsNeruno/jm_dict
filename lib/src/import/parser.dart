@@ -14,6 +14,16 @@ class JMdictEntityMapping extends XmlDefaultEntityMapping {
   String? decodeEntity(String input) => super.decodeEntity(input) ?? input;
 }
 
+/// Turns the text of a JMdict file, arriving in pieces, into XML events.
+///
+/// A text node that is cut in two by the end of a piece arrives as two text
+/// events. Decoding each of them on its own would leave an entity that sits
+/// on the cut, `&n` followed by `;`, undecoded. `normalizeEvents` joins the
+/// raw pieces of a text node first and decodes the whole.
+Stream<List<XmlEvent>> dictionaryEvents(Stream<String> text) => text
+    .toXmlEvents(entityMapping: const JMdictEntityMapping())
+    .normalizeEvents();
+
 /// A `<k_ele>` as read from the file.
 class ParsedKanji {
   /// The `<keb>` text.
@@ -136,7 +146,8 @@ class ParsedEntry {
 /// Turns the XML events of a JMdict file into [ParsedEntry]s.
 ///
 /// Feed it every event in document order with [add]. It calls [onEntry] each
-/// time an `<entry>` is complete.
+/// time an `<entry>` is complete. The events have to come from
+/// [dictionaryEvents], or from parsing the whole document at once.
 class JMdictParser {
   /// Creates a parser that reports every completed entry to [onEntry].
   JMdictParser({required this.onEntry});

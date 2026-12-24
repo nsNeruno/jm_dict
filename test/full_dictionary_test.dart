@@ -72,9 +72,13 @@ void main() {
     expect((await find('Tシャツ')).first, Sample.tShirt);
   });
 
-  test('every tag of the file is known to the enums', () async {
-    // A code the enums do not know would be dropped from the entry, so an
-    // entry found through a filter has to carry the tag it was found by.
+  test('every coded value of the file is known to the enums', () {
+    // This also catches entities the import failed to decode, which would be
+    // stored as "&n;" instead of "n".
+    expect(unknownCodes('${directory.path}/jm_dict.sqlite'), isEmpty);
+  });
+
+  test('entries found through a filter carry the tag', () async {
     for (final dialect in Dialect.values) {
       final entries = await dictionary.search(
         keyword: '',

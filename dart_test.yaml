@@ -3,3 +3,9 @@ tags:
   # Leave it out with `flutter test --exclude-tags full`.
   full:
     timeout: 10m
+
+  # Downloads the current JMdict.gz (22 MB) from edrdg.org. Skipped unless
+  # asked for: `flutter test --run-skipped --tags network`.
+  network:
+    skip: "Needs the network. Run with: flutter test --run-skipped --tags network"
+    timeout: 10m

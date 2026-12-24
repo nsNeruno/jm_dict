@@ -4,8 +4,6 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
-import 'package:xml/xml_events.dart';
-
 import '../database/database.dart';
 import '../database/tables.dart';
 import '../exceptions.dart';
@@ -195,8 +193,7 @@ Future<int> runImport(ImportRequest request) async {
     final bytes = await _open(request.source, client, progress);
     final writer = _Writer(database, request);
     final parser = JMdictParser(onEntry: writer.add);
-    final events = decodeDictionary(bytes)
-        .toXmlEvents(entityMapping: const JMdictEntityMapping());
+    final events = dictionaryEvents(decodeDictionary(bytes));
 
     await database.transaction(() async {
       for (final table in database.contentTables.reversed) {

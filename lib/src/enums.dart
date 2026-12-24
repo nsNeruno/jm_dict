@@ -994,6 +994,9 @@ enum SenseLanguage implements JMDictTag {
   /// Ainu.
   ain('ain', 'Ainu'),
 
+  /// Albanian.
+  alb('alb', 'Albanian'),
+
   /// Algonquian languages.
   alg('alg', 'Algonquian languages'),
 
@@ -1003,8 +1006,17 @@ enum SenseLanguage implements JMDictTag {
   /// Arabic.
   ara('ara', 'Arabic'),
 
+  /// Armenian.
+  arm('arm', 'Armenian'),
+
   /// Mapudungun.
   arn('arn', 'Mapudungun'),
+
+  /// Azerbaijani.
+  aze('aze', 'Azerbaijani'),
+
+  /// Bengali.
+  ben('ben', 'Bengali'),
 
   /// Bantu languages.
   bnt('bnt', 'Bantu languages'),
@@ -1029,6 +1041,9 @@ enum SenseLanguage implements JMDictTag {
 
   /// Danish.
   dan('dan', 'Danish'),
+
+  /// Divehi.
+  div('div', 'Divehi'),
 
   /// Esperanto.
   epo('epo', 'Esperanto'),
@@ -1072,14 +1087,23 @@ enum SenseLanguage implements JMDictTag {
   /// Italian.
   ita('ita', 'Italian'),
 
+  /// Kazakh.
+  kaz('kaz', 'Kazakh'),
+
   /// Khmer.
   khm('khm', 'Khmer'),
+
+  /// Kirghiz.
+  kir('kir', 'Kirghiz'),
 
   /// Korean.
   kor('kor', 'Korean'),
 
   /// Kurdish.
   kur('kur', 'Kurdish'),
+
+  /// Lao.
+  lao('lao', 'Lao'),
 
   /// Latin.
   lat('lat', 'Latin'),
@@ -1099,6 +1123,9 @@ enum SenseLanguage implements JMDictTag {
   /// Malay.
   may('may', 'Malay'),
 
+  /// Malagasy.
+  mlg('mlg', 'Malagasy'),
+
   /// Manchu.
   mnc('mnc', 'Manchu'),
 
@@ -1107,6 +1134,9 @@ enum SenseLanguage implements JMDictTag {
 
   /// Mongolian.
   mon('mon', 'Mongolian'),
+
+  /// Nepali.
+  nep('nep', 'Nepali'),
 
   /// Norwegian.
   nor('nor', 'Norwegian'),
@@ -1132,8 +1162,14 @@ enum SenseLanguage implements JMDictTag {
   /// Slovak.
   slo('slo', 'Slovak'),
 
+  /// Samoan.
+  smo('smo', 'Samoan'),
+
   /// Somali.
   som('som', 'Somali'),
+
+  /// Southern Sotho.
+  sot('sot', 'Southern Sotho'),
 
   /// Swahili.
   swa('swa', 'Swahili'),
@@ -1144,6 +1180,9 @@ enum SenseLanguage implements JMDictTag {
   /// Tamil.
   tam('tam', 'Tamil'),
 
+  /// Tajik.
+  tgk('tgk', 'Tajik'),
+
   /// Tagalog.
   tgl('tgl', 'Tagalog'),
 
@@ -1153,6 +1192,9 @@ enum SenseLanguage implements JMDictTag {
   /// Tibetan.
   tib('tib', 'Tibetan'),
 
+  /// Turkmen.
+  tuk('tuk', 'Turkmen'),
+
   /// Turkish.
   tur('tur', 'Turkish'),
 
@@ -1161,6 +1203,9 @@ enum SenseLanguage implements JMDictTag {
 
   /// Urdu.
   urd('urd', 'Urdu'),
+
+  /// Uzbek.
+  uzb('uzb', 'Uzbek'),
 
   /// Vietnamese.
   vie('vie', 'Vietnamese'),

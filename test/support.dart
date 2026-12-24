@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:jm_dict/jm_dict.dart';
+import 'package:sqlite3/sqlite3.dart';
 
 /// The JMdict sample the tests import: 24 unmodified entries of the file
 /// created on 2021-09-17.
@@ -74,3 +75,60 @@ void deleteTempDirectory(Directory directory) {
 List<int> idsOf(Iterable<JMDictEntry> entries) => [
   for (final entry in entries) entry.entrySequence,
 ];
+
+/// Returns the coded values stored in the database at [path] that the enums
+/// of the package cannot name, by kind.
+///
+/// A kind is missing from the result when all of its values are known. A
+/// value starting with `&` is an XML entity the import failed to decode.
+Map<String, List<String>> unknownCodes(String path) {
+  final database = sqlite3.open(path, mode: OpenMode.readOnly);
+  try {
+    Set<String> column(String sql) => {
+      for (final row in database.select(sql)) row['v'] as String,
+    };
+    Set<String> list(String table, String column_) => column(
+      'SELECT DISTINCT j.value AS v FROM $table t, json_each(t.$column_) j',
+    );
+
+    final kinds = <String, (Set<String>, Object? Function(String))>{
+      'pos': (list('senses', 'parts_of_speech'), PartOfSpeech.fromCode),
+      'field': (list('senses', 'fields'), SenseField.fromCode),
+      'misc': (list('senses', 'miscellaneous'), SenseMiscellaneous.fromCode),
+      'dial': (list('senses', 'dialects'), Dialect.fromCode),
+      'ke_inf': (list('kanji_elements', 'information'), KanjiInfo.fromCode),
+      're_inf': (list('reading_elements', 'information'), ReadingInfo.fromCode),
+      'ke_pri': (
+        list('kanji_elements', 'priorities'),
+        ReadingPriority.fromCode,
+      ),
+      're_pri': (
+        list('reading_elements', 'priorities'),
+        ReadingPriority.fromCode,
+      ),
+      'g_type': (
+        column('SELECT DISTINCT type AS v FROM glosses WHERE type IS NOT NULL'),
+        GlossaryType.fromCode,
+      ),
+      'gloss language': (
+        column('SELECT DISTINCT language AS v FROM glosses'),
+        SenseLanguage.fromCode,
+      ),
+      'lsource language': (
+        column(
+          "SELECT DISTINCT json_extract(j.value, '\$.l') AS v "
+          'FROM senses t, json_each(t.language_sources) j',
+        ),
+        SenseLanguage.fromCode,
+      ),
+    };
+    return {
+      for (final MapEntry(key: kind, value: (codes, fromCode)) in kinds.entries)
+        if (codes.where((code) => fromCode(code) == null).toList()
+            case final unknown when unknown.isNotEmpty)
+          kind: unknown..sort(),
+    };
+  } finally {
+    database.close();
+  }
+}
